@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amaka ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff4d6d;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+body{
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(135deg,#ff9ec4,#ffd6e7);
+  height:100vh;
+  overflow:hidden;
+}
+
+/* pages */
+.page{
+  position:absolute;
+  inset:0;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+  animation:fade .4s ease;
+}
+.active{display:flex;}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.97);}
+  to{opacity:1;transform:scale(1);}
+}
+
+/* titles */
+.title{
+  font-family:Pacifico,cursive;
+  color:white;
+  font-size:26px;
+  text-shadow:0 0 10px rgba(255,0,90,.6);
+}
+.subtitle{color:white;font-size:14px;margin-top:6px;}
+
+/* falling hearts */
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+.hearts span{
+  position:absolute;
+  top:-10%;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(120vh);opacity:0;}
+}
+
+/* INTRO */
+.intro img{
+  width:120px;height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid white;
+  margin-bottom:12px;
+}
+
+.dots{
+  margin:15px;
+  font-size:24px;
+  letter-spacing:8px;
+  color:white;
+}
+
+.pad{
+  display:grid;
+  grid-template-columns:repeat(3,75px);
+  gap:14px;
+}
+
+.pad button{
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  border:none;
+  font-size:20px;
+  font-weight:600;
+  color:#ff4d6d;
+  background:linear-gradient(145deg,#ffe3ec,#ffd6e7);
+  box-shadow:
+      0 6px 18px rgba(255,77,109,.35),
+      inset 0 2px 6px rgba(255,255,255,.9);
+  transition:.15s;
+}
+.pad button:active{transform:scale(.9);}
+
+/* heart unlock special */
+.pad button:last-child{
+  background:linear-gradient(145deg,#ff4d6d,#ff8fab);
+  color:white;
+  font-size:22px;
+}
+
+/* MENU */
+/* princess menu */
+.menuIcons{
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:repeat(2,130px);
+  gap:22px;
+  justify-content:center;
+}
+
+/* icon card */
+.menuItem{
+  position:relative;
+  height:120px;
+  border-radius:25px;
+  background:linear-gradient(145deg,#fff0f6,#ffd6e7);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-size:38px;
+  box-shadow:
+    0 10px 25px rgba(255,105,135,.25),
+    inset 0 2px 10px rgba(255,255,255,.9);
+  transition:.25s;
+  animation:floatPrincess 3s ease-in-out infinite;
+}
+
+/* floating */
+@keyframes floatPrincess{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+/* label */
+.menuItem p{
+  font-size:12px;
+  margin-top:6px;
+  color:#ff4d6d;
+  font-weight:600;
+}
+
+/* shine */
+.menuItem::before{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:18px;
+  width:35px;
+  height:12px;
+  background:rgba(255,255,255,.8);
+  border-radius:50%;
+  filter:blur(2px);
+}
+
+/* sparkle dots */
+.menuItem::after{
+  content:"✨";
+  position:absolute;
+  top:6px;
+  right:10px;
+  font-size:14px;
+  opacity:.7;
+}
+
+/* press */
+.menuItem:active{
+  transform:scale(.9);
+}
+
+/* menu redesign */
+.menuIcons{
+  margin-top:25px;
+  display:grid;
+  grid-template-columns:repeat(2,120px);
+  gap:20px;
+  justify-content:center;
+}
+
+.menuItem{
+  background:linear-gradient(145deg,#ffe3ec,#ffd6e7);
+  border-radius:20px;
+  height:110px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  box-shadow:0 8px 20px rgba(255,77,109,.25);
+  transition:.2s;
+}
+
+.menuItem p{
+  font-size:12px;
+  margin-top:5px;
+  color:#ff4d6d;
+  font-weight:600;
+}
+
+.menuItem:active{
+  transform:scale(.92);
+}
+
+
+/* arc */
+.arc{
+  position:relative;
+  width:170px;
+  height:210px;
+}
+
+/* icons */
+.icon{
+  position:absolute;
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:32px;
+  background:linear-gradient(145deg,#ffe3ec,#ffd6e7);
+  box-shadow:
+    0 6px 18px rgba(255,77,109,.35),
+    inset 0 2px 6px rgba(255,255,255,.9);
+  animation:float 3s ease-in-out infinite;
+}
+.icon:active{transform:scale(.88);}
+
+.icon::after{
+  content:"";
+  position:absolute;
+  top:8px;
+  left:14px;
+  width:20px;height:10px;
+  background:rgba(255,255,255,.7);
+  border-radius:50%;
+  filter:blur(2px);
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+/* glass container */
+.glassBox{
+  width:100%;
+  max-width:420px;
+  padding:20px;
+  border-radius:30px;
+
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+
+  box-shadow:0 10px 40px rgba(255,105,135,.25);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* picture */
+.menuPic{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid white;
+  margin-bottom:10px;
+}
+
+/* icons grid */
+.menuIcons{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(2,120px);
+  gap:18px;
+  justify-content:center;
+}
+
+/* icon card */
+.menuItem{
+  position:relative;
+  height:105px;
+  border-radius:22px;
+  background:linear-gradient(145deg,#fff0f6,#ffd6e7);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  box-shadow:
+    0 10px 25px rgba(255,105,135,.25),
+    inset 0 2px 10px rgba(255,255,255,.9);
+  transition:.25s;
+  animation:floatPrincess 3s ease-in-out infinite;
+}
+
+@keyframes floatPrincess{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+.menuItem p{
+  font-size:12px;
+  margin-top:5px;
+  color:#ff4d6d;
+  font-weight:600;
+}
+
+/* shine */
+.menuItem::before{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:18px;
+  width:35px;
+  height:12px;
+  background:rgba(255,255,255,.8);
+  border-radius:50%;
+  filter:blur(2px);
+}
+
+.menuItem:active{
+  transform:scale(.9);
+}
+
+/* arc positions */
+.i1{ top:0; right:5px; }
+.i2{ top:80px; right:-5px; }
+.i3{ bottom:0; right:5px; }
+
+/* REASONS */
+/* reasons container */
+#reasonList{
+  width:100%;
+  max-width:420px;
+  margin-top:15px;
+}
+
+/* each card */
+.reason{
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+
+  border-radius:18px;
+  padding:14px;
+  margin:10px 0;
+  text-align:left;
+
+  font-size:17px;
+  font-weight:600;
+  color:white;
+
+  box-shadow:0 8px 20px rgba(255,105,135,.2);
+
+  cursor:pointer;
+  transform:translateY(10px);
+  opacity:0;
+  animation:fadeReason .4s ease forwards;
+}
+
+/* little delay when appearing */
+.reason:nth-child(1){animation-delay:.05s;}
+.reason:nth-child(2){animation-delay:.1s;}
+.reason:nth-child(3){animation-delay:.15s;}
+.reason:nth-child(4){animation-delay:.2s;}
+.reason:nth-child(5){animation-delay:.25s;}
+.reason:nth-child(6){animation-delay:.3s;}
+.reason:nth-child(7){animation-delay:.35s;}
+.reason:nth-child(8){animation-delay:.4s;}
+.reason:nth-child(9){animation-delay:.45s;}
+.reason:nth-child(10){animation-delay:.5s;}
+
+@keyframes fadeReason{
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* heart */
+.reason span{
+  margin-right:8px;
+  transition:.2s;
+}
+
+/* when active */
+.lit{
+  color:#ff2e63 !important;
+  transform:scale(1.3);
+  text-shadow:
+    0 0 8px #ff2e63,
+    0 0 16px #ff2e63,
+    0 0 24px #ff2e63;
+}
+.reason span{
+  margin-right:8px;
+  transition:all .25s ease;
+}
+
+
+/* hidden message */
+.reason .hidden{
+  margin-top:8px;
+  font-size:14px;
+  font-weight:400;
+  color:#fff;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .3s ease;
+}
+
+/* show */
+.reason .hidden.show{
+  max-height:80px;
+}
+/* 💗 POLAROID GALLERY */
+.gallery{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  height:520px;
+  margin-top:20px;
+}
+
+/* each image */
+.gallery img{
+  position:absolute;
+  width:130px;
+  height:160px;
+  object-fit:cover;
+
+  background:white;
+  padding:8px 8px 25px 8px;
+  border-radius:12px;
+
+  box-shadow:0 10px 20px rgba(0,0,0,.15);
+  cursor:pointer;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+
+/* touch */
+.gallery img:hover{
+  transform:scale(1.07) rotate(0deg) !important;
+  z-index:10;
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+
+
+
+
+.memory{
+  background:rgba(255,255,255,.2);
+  backdrop-filter:blur(10px);
+  border-radius:15px;
+  padding:8px;
+  text-align:center;
+}
+
+.memory img{
+  width:100%;
+  height:120px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.caption{
+  margin-top:6px;
+  font-size:13px;
+  color:white;
+}
+
+
+/* letter */
+/* Main typing paper */
+.paper {
+  background: linear-gradient(#FFBEC8); /* soft pink to lavender */
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(253, 221, 230);
+  position: relative;
+  font-family: 'Pacifico', cursive; /* romantic, playful font for typing */
+  color: #333;
+  max-width: 90%;
+  margin: 20px auto;
+  word-wrap: break-word;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Heart overlay (bolder) */
+.paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background-image: url('https://i.ibb.co/QkZ0Z0v/heart-pattern.png'); */
+  background-repeat: repeat;
+  background-size: 30px 30px;
+  opacity: 0.3; /* bolder hearts */
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.paper * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive tweaks for small screens */
+@media (max-width: 400px) {
+  .paper {
+    padding: 15px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+}
+
+/* Optional: smaller text inside using Poppins */
+.paper small {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  color: #555;
+}
+
+
+ 
+
+
+/* button */
+.btn{
+  margin-top:15px;
+  padding:10px 18px;
+  border:none;
+  border-radius:20px;
+  background:var(--pink);
+  color:white;
+}
+
+/* popup */
+.popup{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  padding:10px 18px;
+  border-radius:20px;
+  display:none;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+  font-weight:600;
+  top:50%;
+bottom:auto;
+transform:translate(-50%, -50%);
+
+  z-index:9999; /* ⭐ makes it stay above images */
+}
+/* picture */
+.menuPic{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid white;
+  margin-bottom:10px;
+}
+
+/* straight line */
+.menuRow{
+  margin-top:25px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+}
+
+/* glass circle icons */
+.glassIcon{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+
+  /* hover effect */
+.glassIcon:hover{
+  transform:translateY(-10px) scale(1.08);
+  background:rgba(255,255,255,.35);
+
+  box-shadow:
+    0 12px 30px rgba(255,105,135,.45),
+    inset 0 2px 10px rgb(253, 155, 175);
+
+}
+
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+
+  box-shadow:
+    0 8px 25px rgba(255,105,135,.25),
+    inset 0 2px 8px rgba(253, 155, 175,);
+
+  transition:.2s;
+  animation:floatIcon 3s ease-in-out infinite;
+}
+
+/* float */
+@keyframes floatIcon{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+/* tap */
+.glassIcon:active{
+  transform:scale(.9);
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="music/New_West_-_Those_Eyes_CeeNaija.com_.mp3" type="audio/mp3">
+</audio>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- INTRO -->
+<div class="page intro active" id="intro">
+  <img src="image/g8.jpeg">
+  <div class="title">I love you ❤️</div>
+  <div class="subtitle">Enter anniversary date</div>
+
+  <div class="dots" id="dots">○○○○</div>
+
+  <div class="pad">
+    <button onclick="press(1)">1</button>
+    <button onclick="press(2)">2</button>
+    <button onclick="press(3)">3</button>
+    <button onclick="press(4)">4</button>
+    <button onclick="press(5)">5</button>
+    <button onclick="press(6)">6</button>
+    <button onclick="press(7)">7</button>
+    <button onclick="press(8)">8</button>
+    <button onclick="press(9)">9</button>
+    <button onclick="clearPass()">⌫</button>
+    <button onclick="press(0)">0</button>
+    <button onclick="unlock()">❤️</button>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="page" id="menu">
+
+  <img src="image/g2.jpeg" class="menuPic">
+  <div class="title">Choose your gift ❤️</div>
+
+  <div class="menuRow">
+    <div class="glassIcon" onclick="showPage('reasons')">❤️</div>
+    <div class="glassIcon" onclick="showPage('letter')">💌</div>
+    <div class="glassIcon" onclick="showPage('gallery')">📷</div>
+  </div>
+
+</div> <!-- ⭐⭐⭐ THIS LINE WAS MISSING ⭐⭐⭐ -->
+
+<!-- REASONS -->
+<div class="page" id="reasons">
+  <div class="title">Why I Love You <br>click each for a hidden message</div>
+  <p></p>
+  <div id="reasonList" style="margin-top:10px;"></div>
+  <button class="btn" onclick="showPage('menu')">Back</button>
+</div>
+
+<!-- GALLERY -->
+<div class="page" id="gallery">
+  <div class="title">Our Memories <br>click for a hidden meaning</div>
+  <div class="gallery" id="galleryList"></div>
+  <button class="btn" onclick="showPage('menu')">Back</button>
+
+  <!-- <button onclick="showPage('menu')">⬅ Back</button> -->
+</div>
+
+<!-- LETTER -->
+<div class="page" id="letter">
+  <div class="paper">
+    <p id="typed"></p>
+  </div>
+  <button class="btn" onclick="showPage('menu')">Back</button>
+</div>
+
+<div class="popup" id="popup"></div>
+
+<script>
+/* hearts */
+const hearts=document.getElementById("hearts");
+for(let i=0;i<25;i++){
+  let h=document.createElement("span");
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(14+Math.random()*20)+"px";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  h.style.animationDelay=Math.random()*5+"s";
+  hearts.appendChild(h);
+}
+
+/* page */
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  if(id==="letter") startTyping();
+}
+
+/* popup */
+function cutePopup(msg){
+  const p=document.getElementById("popup");
+  p.innerText=msg;
+  p.style.display="block";
+  setTimeout(()=>p.style.display="none",6000);
+}
+
+/* password */
+let password="";
+const correct="2406"; // change
+
+function press(n){
+  if(password.length>=4) return;
+  password+=n;
+  updateDots();
+}
+function clearPass(){
+  password=password.slice(0,-1);
+  updateDots();
+}
+function updateDots(){
+  document.getElementById("dots").innerText=
+    "●".repeat(password.length)+"○".repeat(4-password.length);
+}
+function unlock(){
+  if(password===correct){
+    document.getElementById("bgm").play();
+    showPage("menu");
+  }else{
+    cutePopup("Wrong date baby 🥺");
+    password="";
+    updateDots();
+  }
+}
+
+/* reasons */
+const reasons=[
+["Your smile","It heals my heart ❤️‍🩹."],
+["Your voice","Your voice is soft, warm, and way too addictive😩❤️."],
+["Your laugh","Better than music."],
+["Your beauty","Your beauty still leaves me speechless every time ❤️."],
+["Your hugs","My safe place 🥹."],
+["Your love","Changed my life 🥹."],
+["your sexines","ya soo lustful🥹and thats one sweet thing i luv about you."]
+];
+
+const list = document.getElementById("reasonList");
+
+reasons.forEach(r =>{
+  let d = document.createElement("div");
+  d.className = "reason";
+
+  d.innerHTML = `<span>🤍</span>${r[0]}<div class="hidden">${r[1]}</div>`;
+
+  d.onclick = () => {
+
+    // close all hidden messages
+    document.querySelectorAll(".reason .hidden").forEach(h => {
+      h.classList.remove("show");
+    });
+
+    // remove light from all hearts
+    document.querySelectorAll(".reason span").forEach(s => {
+      s.classList.remove("lit");
+    });
+
+    // open the clicked message
+    d.querySelector(".hidden").classList.add("show");
+
+    // light up the clicked heart
+    d.querySelector("span").classList.add("lit");
+  };
+
+  list.appendChild(d);  // ⭐ THIS WAS MISSING
+});
+
+//   d.onclick=()=>{
+//     d.querySelector(".hidden").classList.toggle("hidden");
+//     d.querySelector("span").classList.toggle("lit");
+//   };
+//   list.appendChild(d);
+// });
+
+const g = document.getElementById("galleryList");
+
+const memoryMessages = [
+  "The First day you came to my house🥹🥹,I taught you how to kiss😩...that day  you were so lost in the moment 💞... u clearly had to admit I was good😏😌...never expected u too be So bad😏",
+  "Ya Soo fyn 🥹,Ewu❤️‍🩹😂",
+  "A time when we were on video call 🌚 I was Soo obsessed I had to screenshot it😜😌",
+  "The day we we kissed in public 😩, you were u were Soo lustful🥹and I love that part about you remember how it felt 🥺❤️‍🩹",
+  "The first day we saw each other🥹... remember that day we were both nervous and we held our hands🥹❤️‍🩹",
+  "This was during one youth program few days after we started dating 🤧... looking cute as usual 🥹❤️",
+  "YOUR birthday pic💞😝"
+];
+
+const positions = [
+  {top:"10px", left:"10px", rotate:"-8deg"},
+  {top:"0px", right:"20px", rotate:"7deg"},
+  {top:"150px", left:"40px", rotate:"5deg"},
+  {top:"170px", right:"30px", rotate:"-6deg"},
+  {top:"300px", left:"20px", rotate:"-5deg"},
+  {top:"310px", right:"25px", rotate:"6deg"},
+  {top:"230px", left:"120px", rotate:"-2deg"},
+];
+
+for(let i=1;i<=7;i++){
+  let img=document.createElement("img");
+  img.src=`image/g${i}.jpeg`;
+
+  let p = positions[i-1];
+  img.style.top = p.top;
+  if(p.left) img.style.left = p.left;
+  if(p.right) img.style.right = p.right;
+  img.style.transform = `rotate(${p.rotate})`;
+
+  img.onclick=()=>cutePopup(memoryMessages[i-1]);
+
+  g.appendChild(img);
+}
+
+
+
+
+
+/* letter */
+let started=false;
+function startTyping(){
+if(started) return;
+started=true;
+
+const text=`My love Amaka,
+
+"I don’t think I could ever put into words how much you mean to me,
+ but I need you to hear it anyway: you are my heart, my safe place,
+  my everything. Every time I see your smile,
+   I feel like I’m exactly where I’m supposed to be.
+   Loving you has shown me a kind of happiness I didn’t even know existed,
+    and I want to spend every single day proving to you that you are cherished beyond measure.
+     You’ve touched my soul in ways I never thought possible,
+      and just knowing I get to love you is the greatest gift of my life. 
+      No matter what, I promise to always be there for you, to make you feel loved, valued, and seen,
+       because you deserve the world and more. You are my dream, my peace, my forever,
+        and I can’t imagine my life without you in it."
+Forever and always ❤️`;
+
+let i=0;
+function type(){
+  if(i<text.length){
+    document.getElementById("typed").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,35);
+  }
+}
+type();
+}
+</script>
+
+</body>
+</html>
